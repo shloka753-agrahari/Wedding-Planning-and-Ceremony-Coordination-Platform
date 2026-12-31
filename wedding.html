@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav &amp; Ananya — Royal Wedding Coordination Platform</title>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="weddingstyle.css" />
+</head>
+<body>
+  <!-- Ambient Background Gradient & Floating Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-rose"></div>
+    <div class="orb orb-plum"></div>
+  </div>
+
+  <!-- Live Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="navbar glass-nav">
+    <div class="nav-brand">
+      <i data-lucide="crown" class="gold-icon"></i>
+      <span class="brand-text">Aarav &amp; Ananya</span>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#budget" class="admin-only">Budget</a>
+      <a href="#vendors">Vendors</a>
+      <a href="#guests" class="admin-only">Guests</a>
+      <a href="#shopping">Shopping</a>
+    </nav>
+
+    <!-- RBAC Role Switcher -->
+    <div class="role-switcher glass-pill" role="group" aria-label="Switch Portal View">
+      <button class="role-btn active" data-role="admin">Admin</button>
+      <button class="role-btn" data-role="vendor">Vendor</button>
+      <button class="role-btn" data-role="guest">Guest</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== GUEST INVITE VIEW ==================== -->
+    <section id="guest-portal-view" class="hidden-view reveal">
+      <div class="glass-card invite-hero">
+        <p class="eyebrow">You Are Cordially Invited To Celebrate</p>
+        <h1 class="display-title">Aarav &amp; Ananya</h1>
+        <p class="invite-subtitle">February 14 – 16, 2027 &bull; The Royal Palace, Jaipur</p>
+        <div class="divider-gold"></div>
+        <div id="guest-events-list" class="guest-event-grid"></div>
+      </div>
+
+      <div class="glass-card rsvp-box">
+        <h2>Confirm Your Presence (RSVP)</h2>
+        <p class="muted-text">No login required — share your attendance and preferences directly with the family.</p>
+        <form id="publicRsvpForm" class="grid-form">
+          <input type="text" id="rsvpName" placeholder="Full Name" required />
+          <input type="number" id="rsvpCount" min="1" max="10" value="2" placeholder="Guests Count" required />
+          <select id="rsvpFood">
+            <option value="Veg">Vegetarian</option>
+            <option value="Jain">Jain</option>
+            <option value="Non-Veg">Non-Vegetarian</option>
+          </select>
+          <select id="rsvpStatus">
+            <option value="Confirmed">Joyfully Attending</option>
+            <option value="Declined">Regretfully Declining</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="rsvpAccom" />
+            <span>Require Hotel Accommodation / Airport Pickup</span>
+          </label>
+          <button type="submit" class="btn-gold">Submit RSVP</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN & VENDOR PORTAL VIEW ==================== -->
+    <div id="main-app-view">
+      <!-- HERO SECTION -->
+      <section class="hero reveal">
+        <div class="hero-content">
+          <span class="role-badge glass-pill" id="activeRoleBadge">Admin / Family Head Portal</span>
+          <h1 class="display-title">Aarav &amp; Ananya</h1>
+          <p class="hero-subtitle">Centralized Royal Wedding Coordination, Live Run-of-Show &amp; Budget Command Center</p>
+
+          <!-- Live Countdown -->
+          <div class="countdown-grid" id="countdown">
+            <div class="glass-card count-box"><span id="cd-days">00</span><small>Days</small></div>
+            <div class="glass-card count-box"><span id="cd-hours">00</span><small>Hours</small></div>
+            <div class="glass-card count-box"><span id="cd-mins">00</span><small>Minutes</small></div>
+            <div class="glass-card count-box"><span id="cd-secs">00</span><small>Seconds</small></div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#timeline" class="btn-gold"><i data-lucide="clock"></i> Live Run-of-Show</a>
+            <a href="#budget" class="btn-glass admin-only"><i data-lucide="wallet"></i> Manage Budget</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI OVERVIEW -->
+      <section id="overview" class="section reveal">
+        <div class="section-header">
+          <h2>Command Overview</h2>
+          <p class="muted-text">Real-time snapshot synchronized across ceremonies, finances, and guests.</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card admin-only">
+            <div class="kpi-top">
+              <span>Budget Spent</span>
+              <i data-lucide="indian-rupee" class="gold-icon"></i>
+            </div>
+            <h3 id="kpi-spent">₹0</h3>
+            <p class="kpi-sub">Total Limit: <strong id="kpi-total-budget">₹25,00,000</strong></p>
+            <div class="progress-track"><div id="kpi-budget-bar" class="progress-fill"></div></div>
+            <p class="kpi-sub" id="kpi-remaining">Remaining: ₹0</p>
+          </div>
+
+          <div class="glass-card kpi-card admin-only">
+            <div class="kpi-top">
+              <span>Confirmed Guests</span>
+              <i data-lucide="users" class="gold-icon"></i>
+            </div>
+            <h3 id="kpi-guests">0</h3>
+            <p class="kpi-sub" id="kpi-food-split">Veg: 0 • Non-Veg: 0 • Jain: 0</p>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span>Task Completion</span>
+              <i data-lucide="check-circle-2" class="gold-icon"></i>
+            </div>
+            <h3 id="kpi-task-pct">0%</h3>
+            <div class="progress-track"><div id="kpi-task-bar" class="progress-fill"></div></div>
+            <p class="kpi-sub" id="kpi-task-count">0 of 0 tasks completed</p>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <div class="kpi-top">
+              <span>Active Ceremonies</span>
+              <i data-lucide="sparkles" class="gold-icon"></i>
+            </div>
+            <h3 id="kpi-events-count">5</h3>
+            <p class="kpi-sub">Haldi • Mehendi • Sangeet • Shaadi • Reception</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE RUN-OF-SHOW TIMELINE SLIDER -->
+      <section id="timeline" class="section reveal">
+        <div class="section-header flex-between">
+          <div>
+            <h2>Live Run-of-Show Timeline</h2>
+            <p class="muted-text">Slide through ceremonies. Simulate a +30 min delay to notify vendors instantly.</p>
+          </div>
+          <div class="slider-controls">
+            <button class="icon-btn glass-pill" id="slideLeft" aria-label="Scroll left"><i data-lucide="chevron-left"></i></button>
+            <button class="icon-btn glass-pill" id="slideRight" aria-label="Scroll right"><i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="horizontal-slider" id="timelineSlider"></div>
+      </section>
+
+      <!-- TASK COORDINATOR WITH DEPENDENCIES -->
+      <section id="tasks" class="section reveal">
+        <div class="section-header flex-between">
+          <div>
+            <h2>Task Coordinator &amp; Dependencies</h2>
+            <p class="muted-text">Dependent tasks remain locked until their prerequisite task is marked Done.</p>
+          </div>
+          <div class="filter-group" id="taskFilters">
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Pending">Pending</button>
+            <button class="filter-btn" data-filter="In Progress">In Progress</button>
+            <button class="filter-btn" data-filter="Done">Done</button>
+          </div>
+        </div>
+
+        <form id="taskForm" class="glass-card inline-form admin-only">
+          <input type="text" id="taskTitle" placeholder="New task title..." required />
+          <input type="text" id="taskAssignee" placeholder="Assigned to (e.g., Decor Team)" required />
+          <select id="taskDependsOn">
+            <option value="">No Dependency</option>
+          </select>
+          <button type="submit" class="btn-gold">Add Task</button>
+        </form>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <!-- SMART BUDGET & EXPENSE TRACKER -->
+      <section id="budget" class="section reveal admin-only">
+        <div class="section-header">
+          <h2>Smart Budget &amp; Expense Tracker</h2>
+          <p class="muted-text">Track vendor advances, GST-inclusive fees, and pending dues without leakage.</p>
+        </div>
+
+        <form id="expenseForm" class="glass-card grid-form">
+          <input type="text" id="expTitle" placeholder="Expense / Vendor Title" required />
+          <select id="expCategory">
+            <option value="Catering">Catering</option>
+            <option value="Decor">Decor &amp; Floral</option>
+            <option value="Venue">Venue</option>
+            <option value="Photography">Photography</option>
+            <option value="Outfit">Bridal / Groom Outfits</option>
+          </select>
+          <input type="number" id="expTotal" placeholder="Total Fee (₹)" min="1" required />
+          <input type="number" id="expPaid" placeholder="Amount Paid (₹)" min="0" required />
+          <button type="submit" class="btn-gold">Add Expense</button>
+        </form>
+
+        <div class="glass-card table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Total Fee</th>
+                <th>Paid</th>
+                <th>Pending Due</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VENDOR MANAGEMENT HUB -->
+      <section id="vendors" class="section reveal">
+        <div class="section-header">
+          <h2>Vendor Coordination Hub</h2>
+          <p class="muted-text" id="vendorSubtitle">Centralized contracts, contacts, and assigned ceremony roles.</p>
+        </div>
+
+        <form id="vendorForm" class="glass-card inline-form admin-only">
+          <input type="text" id="vendorName" placeholder="Vendor Name" required />
+          <select id="vendorCat">
+            <option value="Catering">Catering</option>
+            <option value="Decor">Decor</option>
+            <option value="Photography">Photography</option>
+            <option value="Priest">Pandit / Priest</option>
+            <option value="DJ & Sound">DJ &amp; Sound</option>
+          </select>
+          <input type="text" id="vendorPhone" placeholder="Contact Number" required />
+          <input type="number" id="vendorFee" placeholder="Agreed Fee (₹)" required />
+          <button type="submit" class="btn-gold">Add Vendor</button>
+        </form>
+
+        <div id="vendorGrid" class="card-grid-3"></div>
+      </section>
+
+      <!-- GUEST LIST & RSVP MANAGER -->
+      <section id="guests" class="section reveal admin-only">
+        <div class="section-header flex-between">
+          <div>
+            <h2>Guest List &amp; RSVP Manager</h2>
+            <p class="muted-text">Filter guests instantly by RSVP status or dietary preference.</p>
+          </div>
+          <input type="text" id="guestSearch" class="glass-input" placeholder="Search guest name..." />
+        </div>
+
+        <form id="guestForm" class="glass-card grid-form">
+          <input type="text" id="guestName" placeholder="Guest / Family Name" required />
+          <input type="number" id="guestCount" placeholder="Count" min="1" value="2" required />
+          <select id="guestFood">
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Jain">Jain</option>
+          </select>
+          <select id="guestRsvp">
+            <option value="Confirmed">Confirmed</option>
+            <option value="Pending">Pending</option>
+            <option value="Declined">Declined</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="guestAccom" />
+            <span>Needs Hotel</span>
+          </label>
+          <button type="submit" class="btn-gold">Add Guest</button>
+        </form>
+
+        <div class="glass-card table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Guest Name</th>
+                <th>Count</th>
+                <th>Food Pref</th>
+                <th>Hotel</th>
+                <th>RSVP Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="guestTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CURATED WEDDING SHOPPING & LOCAL MARKET HUB -->
+      <section id="shopping" class="section reveal">
+        <div class="section-header">
+          <h2>Wedding Shopping &amp; Trousseau Hub</h2>
+          <p class="muted-text">Quick-links to top online ethnic marketplaces &amp; trusted local bridal boutiques.</p>
+        </div>
+
+        <h3 class="sub-heading">Online Bridal &amp; Groom Wear Collections</h3>
+        <div id="onlineShoppingGrid" class="card-grid-4"></div>
+
+        <h3 class="sub-heading" style="margin-top: 2.5rem;">Local Bridal Market &amp; Boutique Directory</h3>
+        <div id="localShopsGrid" class="card-grid-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Aarav &amp; Ananya Wedding Coordination Platform &bull; Built with Royal Velvet &amp; Champagne Gold Glassmorphism</p>
+  </footer>
+
+  <script src="weddingscript.js"></script>
+</body>
+</html>

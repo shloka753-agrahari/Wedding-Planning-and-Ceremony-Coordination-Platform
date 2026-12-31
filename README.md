@@ -1,31 +1,39 @@
-Wedding Planning and Ceremony Coordination Platform
-A centralized web application designed to help families and planners seamlessly coordinate wedding tasks, vendor management, ceremony schedules, budgets, and guest information in one place.
+#  Aarav & Ananya — Wedding Planning & Ceremony Coordination Platform
 
-📌 Problem Statement
-Planning a wedding—especially multi-day ceremonies involving large families—often becomes overwhelming. Families frequently struggle with scattered spreadsheets, endless group chats, missed vendor deadlines, overlapping ceremony schedules, budget overruns, and disorganized guest RSVP tracking. This platform replaces fragmented tools with a single, collaborative source of truth.
+A centralized, interactive web platform built with **pure HTML5, CSS3, and Vanilla JavaScript** to simplify multi-day Indian wedding planning. Designed with a **Royal Velvet & Champagne Gold Glassmorphism** aesthetic, smooth scroll animations, and real-time `localStorage` persistence.
 
-✨ Key Features
-Collaborative Task Management: Assign tasks to family members or planners with due dates, priority levels, status tracking (To Do, In Progress, Done), and reminders.
+---
 
-Vendor Directory & Tracking: Store vendor contacts, contracts, quotes, payment milestones, and service deliverables (e.g., catering, photography, decor, venues).
+##  Key Features
 
-Ceremony & Event Scheduler: Build detailed timelines for multiple events (e.g., Engagement, Sangeet, Ceremony, Reception) with start/end times, locations, and assigned point persons.
+- **👑 Royal Glassmorphism UI:** Frosted-glass cards, animated ambient orbs, smooth scrolling (`IntersectionObserver` reveals), and **Playfair Display + Plus Jakarta Sans** typography.
+- **⏱️ Live Countdown Timer:** Real-time countdown to the wedding day (Days, Hours, Minutes, Seconds).
+- **📊 Centralized KPI Overview:** Live calculation of Budget Spent vs. Remaining, Confirmed Guest count (with Veg / Non-Veg / Jain split), and Task Completion progress.
+- **📅 Multi-Event Run-of-Show Slider:** Horizontal card slider for **Haldi, Mehendi, Sangeet, Shaadi, and Reception** with an interactive **`+30 min Delay`** simulator and live toast notifications.
+- **✅ Task Coordinator with Dependencies:** Status tracking (`Pending` → `In Progress` → `Done`) with dependency locking (dependent tasks stay locked until prerequisite tasks are completed).
+- **💰 Smart Budget & Expense Tracker:** Add expenses, track advances vs. pending dues, mark dues as paid, and get visual budget limit alerts.
+- **🔄 Interactive Role Switcher (RBAC Demo):** Switch instantly between:
+  - **Admin / Family View** (Full control)
+  - **Vendor View** (Restricted view without family budget)
+  - **Guest Invite View** (Digital invite & no-login RSVP form)
+- **👥 Guest List & RSVP Manager:** Add, search, and filter guests by RSVP status, dietary preference, and accommodation needs.
+- **🛍️ Wedding Shopping Hub:** Quick-links to **Myntra, Amazon, Flipkart, and Meesho** ethnic wear categories plus a local bridal boutique directory.
 
-Budget & Expense Tracker: Set an overall budget, categorize expenses, compare estimated vs. actual costs, and track paid vs. pending vendor payments.
+---
 
-Guest List & RSVP Management: Maintain a centralized guest database with family groupings, invitation status, RSVP responses, meal preferences, and accommodation details.
+## 🛠️ Tech Stack
 
-Role-Based Access: Share tailored views with family members, coordinators, or vendors so everyone sees what they need without clutter.
+- **Frontend:** HTML5, CSS3 (Glassmorphism, CSS Variables, Responsive Grid/Flexbox), Vanilla JavaScript (ES6+)
+- **Icons & Fonts:** Lucide Icons CDN, Google Fonts (*Playfair Display* & *Plus Jakarta Sans*)
+- **Data Persistence:** Browser `localStorage` (no backend setup required)
 
-🛠️ Tech Stack
-(Update this section to match your actual implementation)
+---
 
-Frontend: React.js / Next.js, Tailwind CSS
+## 📁 Project Structure
 
-Backend: Node.js, Express.js (or Django / Spring Boot)
-
-Database: PostgreSQL / MongoDB
-
-Authentication: JWT / Firebase Auth / NextAuth.js
-
-Deployment: Vercel / Render / AWS
+```text
+personal project/
+├── wedding.html         # Main HTML5 structure & sections
+├── weddingstyle.css     # Royal Velvet & Champagne Gold glassmorphism theme
+├── weddingscript.js     # State management, RBAC switcher, RSVP, & interactions
+└── README.md            # Project documentation

@@ -1,4 +1,4 @@
-#  Aarav & Ananya — Wedding Planning & Ceremony Coordination Platform
+#  Shubham & Ananya — Wedding Planning & Ceremony Coordination Platform
 
 A centralized, interactive web platform built with **pure HTML5, CSS3, and Vanilla JavaScript** to simplify multi-day Indian wedding planning. Designed with a **Royal Velvet & Champagne Gold Glassmorphism** aesthetic, smooth scroll animations, and real-time `localStorage` persistence.
 
